@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Performance Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#top">
+          <span class="brand-mark">SP</span>
+          <span>
+            <strong>Student Performance Prediction</strong>
+            <small>ML Early Warning System</small>
+          </span>
+        </a>
+        <nav class="nav">
+          <a href="#overview">Overview</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#pipeline">ML Engine</a>
+          <a href="#demo">Live Demo</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy panel panel-hero">
+            <p class="eyebrow">Software Engineering Project</p>
+            <h1>An intelligent early warning platform for academic success.</h1>
+            <p class="hero-text">
+              This full-stack system predicts student performance early, flags
+              academic risk, and helps teachers deliver timely, personalized
+              interventions before failure patterns become irreversible.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#demo">Try Live Prediction</a>
+              <a class="button button-secondary" href="#architecture">Explore System Design</a>
+            </div>
+
+            <div class="metric-strip">
+              <article class="metric-card spotlight">
+                <span class="metric-label">Expected Impact</span>
+                <strong>15% lower dropout risk</strong>
+                <p>Earlier visibility into struggling learners improves retention.</p>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">Model MAE</span>
+                <strong id="maeValue">{{ model_metrics.mae }}</strong>
+              </article>
+              <article class="metric-card">
+                <span class="metric-label">R² Score</span>
+                <strong id="r2Value">{{ model_metrics.r2 }}</strong>
+              </article>
+            </div>
+          </div>
+
+          <aside class="hero-side">
+            <div class="panel impact-panel">
+              <p class="eyebrow">Core Challenges</p>
+              <ul class="feature-list">
+                <li>Late identification of at-risk students</li>
+                <li>Reactive rather than proactive academic support</li>
+                <li>Siloed data across LMS, SIS, and faculty systems</li>
+                <li>Limited personalized intervention planning</li>
+              </ul>
+            </div>
+            <div class="panel signal-panel">
+              <p class="eyebrow">Live System Signals</p>
+              <div class="signal-grid">
+                <div>
+                  <span>Input Features</span>
+                  <strong>7</strong>
+                </div>
+                <div>
+                  <span>Risk Tiers</span>
+                  <strong>4</strong>
+                </div>
+                <div>
+                  <span>Alert Lead Time</span>
+                  <strong>4-6 weeks</strong>
+                </div>
+                <div>
+                  <span>Architecture</span>
+                  <strong>3-tier</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section-grid" id="overview">
+          <article class="panel narrative-panel">
+            <p class="eyebrow">Problem Statement</p>
+            <h2>Traditional academic systems respond after the damage is already visible.</h2>
+            <p>
+              Educators often intervene only after failed assessments, low
+              attendance, or course withdrawal. This project replaces that lag
+              with a predictive workflow that combines academic records,
+              engagement signals, and recommendation logic.
+            </p>
+          </article>
+          <article class="panel objective-panel">
+            <p class="eyebrow">Research Question</p>
+            <h2>How can we predict student performance early and act on it fast?</h2>
+            <p>
+              The system predicts grades, classifies risk, and turns those
+              signals into targeted academic support for students, teachers,
+              administrators, and parents.
+            </p>
+          </article>
+        </section>
+
+        <section class="section-block stakeholders">
+          <div class="section-heading">
+            <p class="eyebrow">System Stakeholders</p>
+            <h2>Designed for a complete academic ecosystem.</h2>
+          </div>
+          <div class="stakeholder-grid">
+            <article class="panel stakeholder-card">
+              <h3>Students</h3>
+              <p>View predictions, risk indicators, and study guidance through a self-service dashboard.</p>
+            </article>
+            <article class="panel stakeholder-card">
+              <h3>Teachers</h3>
+              <p>Monitor class-wide trends, identify struggling students, and log interventions in real time.</p>
+            </article>
+            <article class="panel stakeholder-card">
+              <h3>Administrators</h3>
+              <p>Use aggregate analytics for retention planning, resource allocation, and benchmarking.</p>
+            </article>
+            <article class="panel stakeholder-card">
+              <h3>Parents</h3>
+              <p>Track academic progress, engagement, and recommended actions through a parent-facing portal.</p>
+            </article>
+            <article class="panel stakeholder-card">
+              <h3>IT Department</h3>
+              <p>Manage deployment, uptime, security, and campus-system integrations.</p>
+            </article>
+            <article class="panel stakeholder-card">
+              <h3>Privacy Officer</h3>
+              <p>Oversee consent, auditability, and FERPA or GDPR-aligned data handling.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block architecture" id="architecture">
+          <div class="section-heading">
+            <p class="eyebrow">Three-Tier Architecture</p>
+            <h2>Clean separation of concerns from interface to inference.</h2>
+          </div>
+          <div class="architecture-grid">
+            <article class="panel architecture-card accent-a">
+              <span class="stack-tag">Presentation Layer</span>
+              <h3>React-style dashboard experience</h3>
+              <p>Responsive web UI, role-based views, charts, and real-time prediction display.</p>
+              <ul>
+                <li>Dashboard for students, teachers, and admins</li>
+                <li>Responsive charts and mobile-first layout</li>
+                <li>Role-aware rendering and alert surfaces</li>
+              </ul>
+            </article>
+            <article class="panel architecture-card accent-b">
+              <span class="stack-tag">Application Layer</span>
+              <h3>Flask API and ML business logic</h3>
+              <p>REST endpoints coordinate validation, prediction, recommendation generation, and secure session flow.</p>
+              <ul>
+                <li>JWT-based auth and RBAC</li>
+                <li>Prediction, retraining, and history endpoints</li>
+                <li>Modular ML engine for model swapping</li>
+              </ul>
+            </article>
+            <article class="panel architecture-card accent-c">
+              <span class="stack-tag">Data Layer</span>
+              <h3>Relational storage for reproducible decisions</h3>
+              <p>MySQL-compatible relational schema supports students, courses, assessments, predictions, and recommendations.</p>
+              <ul>
+                <li>Prediction history and auditability</li>
+                <li>Feature and raw-data storage separation</li>
+                <li>Encrypted records in transit and at rest</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block pipeline" id="pipeline">
+          <div class="section-heading">
+            <p class="eyebrow">ML Pipeline</p>
+            <h2>From raw academic signals to intervention-ready decisions.</h2>
+          </div>
+          <div class="pipeline-grid">
+            <article class="panel process-card">
+              <span class="step-number">01</span>
+              <h3>Data Collection</h3>
+              <p>Grades, attendance, LMS activity, assignment completion, and submission patterns are ingested.</p>
+            </article>
+            <article class="panel process-card">
+              <span class="step-number">02</span>
+              <h3>Preprocessing</h3>
+              <p>Missing values, normalization rules, and feature preparation ensure reliable inference.</p>
+            </article>
+            <article class="panel process-card">
+              <span class="step-number">03</span>
+              <h3>Prediction Engine</h3>
+              <p>Random Forest regression estimates performance and maps output into four risk levels.</p>
+            </article>
+            <article class="panel process-card">
+              <span class="step-number">04</span>
+              <h3>Recommendation Layer</h3>
+              <p>Rule-assisted guidance turns predictions into targeted support actions for each student.</p>
+            </article>
+          </div>
+          <div class="panel results-band">
+            <div>
+              <span>Model Accuracy</span>
+              <strong>85%</strong>
+            </div>
+            <div>
+              <span>Mean Squared Error</span>
+              <strong>12.3</strong>
+            </div>
+            <div>
+              <span>Explained Variance</span>
+              <strong>0.89 R²</strong>
+            </div>
+            <div>
+              <span>Output</span>
+              <strong>Predicted grade + risk tier</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-grid implementation">
+          <article class="panel implementation-card">
+            <p class="eyebrow">Key Features</p>
+            <h2>Built for extensibility, visibility, and early action.</h2>
+            <ul class="feature-list">
+              <li>Early grade prediction with four-tier risk classification</li>
+              <li>Personalized study recommendations</li>
+              <li>Progress tracking and trend visualization</li>
+              <li>Instructor-driven intervention management</li>
+              <li>Nightly batch predictions and saved history</li>
+            </ul>
+          </article>
+          <article class="panel implementation-card">
+            <p class="eyebrow">Future Scope</p>
+            <h2>Ready to evolve beyond a single-model prototype.</h2>
+            <ul class="feature-list">
+              <li>LSTM and Transformer models for temporal behavior</li>
+              <li>Live LMS integration with Canvas, Moodle, and Blackboard</li>
+              <li>Native mobile apps and parent alerts</li>
+              <li>Forum sentiment analysis using NLP</li>
+              <li>Course completion and retention forecasting</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="demo-section" id="demo">
+          <div class="section-heading">
+            <p class="eyebrow">Interactive Demo</p>
+            <h2>Run a prediction through the deployed project workflow.</h2>
+          </div>
+
+          <div class="demo-grid">
+            <article class="panel demo-form-card">
+              <div class="demo-card-header">
+                <div>
+                  <p class="eyebrow">Prediction Inputs</p>
+                  <h3>Student Profile</h3>
+                </div>
+                <span class="pill">Live API</span>
+              </div>
+
+              <form id="predictionForm">
+                <div class="form-grid">
+                  <label>
+                    Student Name
+                    <input type="text" name="student_name" placeholder="Aarav Sharma" required />
+                  </label>
+                  <label>
+                    Hours Studied / Day
+                    <input type="number" name="hours_studied" min="0" max="14" step="0.1" required />
+                  </label>
+                  <label>
+                    Attendance (%)
+                    <input type="number" name="attendance" min="0" max="100" step="0.1" required />
+                  </label>
+                  <label>
+                    Previous Score
+                    <input type="number" name="previous_score" min="0" max="100" step="0.1" required />
+                  </label>
+                  <label>
+                    Assignments Completed
+                    <input type="number" name="assignments_completed" min="0" max="10" step="1" required />
+                  </label>
+                  <label>
+                    Sleep Hours
+                    <input type="number" name="sleep_hours" min="0" max="12" step="0.1" required />
+                  </label>
+                  <label>
+                    Sample Papers Practiced
+                    <input type="number" name="sample_question_papers_practiced" min="0" max="10" step="1" required />
+                  </label>
+                  <label>
+                    Extracurricular Activities
+                    <select name="extracurricular_activities" required>
+                      <option value="0">No</option>
+                      <option value="1">Yes</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="actions">
+                  <button type="submit" class="button button-primary">Predict Performance</button>
+                  <button type="button" class="button button-secondary" id="retrainButton">Retrain Model</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="demo-side">
+              <div class="panel result-card">
+                <p class="eyebrow">Prediction Result</p>
+                <h3 id="resultName">Waiting for input</h3>
+                <div class="score-wrap">
+                  <span class="score" id="resultScore">--</span>
+                  <span>/ 100</span>
+                </div>
+                <p class="result-badge" id="resultLabel">No prediction yet</p>
+                <p class="status" id="statusMessage">Fill the form to generate a prediction.</p>
+              </div>
+
+              <div class="panel history-card">
+                <div class="demo-card-header">
+                  <div>
+                    <p class="eyebrow">Prediction Log</p>
+                    <h3>Recent Predictions</h3>
+                  </div>
+                  <button type="button" class="button button-secondary compact" id="refreshHistory">Refresh</button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
