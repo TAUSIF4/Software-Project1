@@ -54,7 +54,8 @@ function renderHistoryItem(entry) {
       </div>
       <div class="history-meta">
         <strong>${Number(entry.predicted_score).toFixed(2)}</strong>
-        <span>${new Date(entry.created_at.replace(" ", "T")).toLocaleString()}</span>
+        <span>${new Date(entry.created_at.replace(" ", "T") + "Z").toLocaleString()}</span>
+
       </div>
     </div>
   `;
